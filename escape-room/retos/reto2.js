@@ -5,11 +5,6 @@
 
 export async function obtenerProducto(url) {
   const respuesta = await fetch(url);
-
-  if (!respuesta.ok) {
-    throw new Error(`Error ${respuesta.status}: no se pudo obtener el producto`);
-  }
-
   const datos = await respuesta.json();
   return datos;
 }

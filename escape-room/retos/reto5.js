@@ -5,13 +5,6 @@
 // Si responde a tiempo, devuelve el JSON.
 
 export async function pedirConLimite(url, ms) {
-  const controlador = new AbortController();
-  const temporizador = setTimeout(() => controlador.abort(), ms);
-
-  try {
-    const respuesta = await fetch(url, { signal: controlador.signal });
-    return await respuesta.json();
-  } finally {
-    clearTimeout(temporizador);
-  }
+  const respuesta = await fetch(url);
+  return respuesta.json();
 }

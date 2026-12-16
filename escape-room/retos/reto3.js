@@ -8,6 +8,5 @@ export async function cargarSeguro(tarea) {
     const datos = await tarea();
     return { ok: true, datos };
   } catch (error) {
-    return { ok: false, mensaje: error.message };
   }
 }
